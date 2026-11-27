@@ -14,3 +14,9 @@ spring:
         options:
           model: gemini-3.5-flash-lite
           temperature: 0.1
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: base_conhecimento_java
+        initialize-schema: true
