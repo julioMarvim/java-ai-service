@@ -1,12 +1,14 @@
 package com.estudos.ai.controller;
 
+import com.estudos.ai.dto.ChunkResposta;
+import com.estudos.ai.dto.IngestaoRequest;
 import com.estudos.ai.service.VectorStoreService;
 import org.springframework.ai.document.Document;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/conhecimento")
@@ -18,28 +20,14 @@ public class ConhecimentoController {
         this.vectorStoreService = vectorStoreService;
     }
 
-    public record IngestaoRequest(
-            String texto,
-            String categoria,
-            String fonte
-    ) {
-    }
-
-    public record ChunkResposta(
-            String id,
-            String conteudo,
-            Map<String, Object> metadados
-    ) {
-    }
-
     @PostMapping("/ingerir")
-    public ResponseEntity<String> ingerir(@RequestBody IngestaoRequest request) {
+    public ResponseEntity<Void> ingerir(@RequestBody IngestaoRequest request) {
         vectorStoreService.ingerirTexto(
                 request.texto(),
                 request.categoria(),
                 request.fonte()
         );
-        return ResponseEntity.ok("Conteúdo processado, vetorizado e armazenado com sucesso!");
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @GetMapping("/buscar")
