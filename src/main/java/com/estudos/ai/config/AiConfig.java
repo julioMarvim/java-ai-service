@@ -11,7 +11,7 @@ public class AiConfig {
         return builder
                 .defaultSystem(
                         "Você é um assistente técnico especialista em análise visual e processamento multimodal. "
-                                + "Análise as imagens e solicitações enviadas com detalhamento e precisão técnica.")
+                                + "Analise as imagens e solicitações enviadas com detalhamento e precisão técnica.")
                 .build();
     }
 }
