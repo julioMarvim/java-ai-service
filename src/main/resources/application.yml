@@ -7,13 +7,13 @@ spring:
       max-file-size: 2MB
       max-request-size: 2MB
   ai:
-    openai:
-      api-key: ${GEMINI_API_KEY}
-      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
-      chat:
-        options:
-          model: gemini-3.5-flash-lite
-          temperature: 0.1
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          options:
+            model: gemini-3.5-flash-lite
+            temperature: 0.1
     vectorstore:
       qdrant:
         host: localhost
